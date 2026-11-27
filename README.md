@@ -16,9 +16,18 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The quiz builder is implemented in `app/page.js` and saves questions under the Firebase Realtime Database `questions` node.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Firebase setup
+
+1. Create a Firebase project in the [Firebase Console](https://console.firebase.google.com/) and add a Web app.
+2. Create a Realtime Database and copy its database URL. Open the Web app settings to find the remaining config values.
+3. Fill in the matching values in `.env.local`. The `NEXT_PUBLIC_` prefix is required because the Firebase web SDK runs in the browser; these values identify the Firebase project and are not server secrets.
+4. Configure Realtime Database rules to allow only the reads and writes appropriate for your app. This starter has no user authentication, so do not deploy it with public write access. For a local-only smoke test, temporarily allow read and write access under `/questions`, then lock the rules before publishing.
+5. Restart the dev server after changing environment variables with `npm run dev`.
+6. Open [http://localhost:3000](http://localhost:3000), create a question, and refresh to confirm it reloads from Firebase.
+
+The app loads saved questions with `get(ref(database, "questions"))`. New records receive a generated key from `push(ref(database, "questions"))` and are saved with `set()`.
 
 ## Learn More
 
